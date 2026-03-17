@@ -5,6 +5,8 @@ import JobCard from './JobCard.jsx';
 import BestMatches from './BestMatches.jsx';
 import ApplyPopup from './ApplyPopup.jsx';
 
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
+
 export default function JobFeed() {
   const { jobs, loading, error, bestMatches, hasResume } = useJobs();
   const { token } = useAuth();
@@ -30,7 +32,7 @@ export default function JobFeed() {
 
   async function handleConfirmApply(job, status) {
     try {
-      await fetch('/api/applications', {
+      await fetch(`${API_BASE}/applications`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -2,6 +2,8 @@ import { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useFilters } from '../context/FilterContext.jsx';
 
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
+
 export default function ChatBubble() {
   const { token } = useAuth();
   const { applyFilterActions } = useFilters();
@@ -35,7 +37,7 @@ export default function ChatBubble() {
     setLoading(true);
 
     try {
-      const res = await fetch('/api/assistant/chat', {
+      const res = await fetch(`${API_BASE}/assistant/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

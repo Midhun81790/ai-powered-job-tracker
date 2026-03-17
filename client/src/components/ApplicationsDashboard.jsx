@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
+
 export default function ApplicationsDashboard() {
   const { token } = useAuth();
   const [applications, setApplications] = useState([]);
@@ -12,7 +14,7 @@ export default function ApplicationsDashboard() {
 
   async function fetchApplications() {
     try {
-      const res = await fetch('/api/applications', {
+      const res = await fetch(`${API_BASE}/applications`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
@@ -28,7 +30,7 @@ export default function ApplicationsDashboard() {
 
   async function updateStatus(appId, newStatus) {
     try {
-      const res = await fetch(`/api/applications/${appId}`, {
+      const res = await fetch(`${API_BASE}/applications/${appId}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
