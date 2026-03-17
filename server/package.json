@@ -1,0 +1,21 @@
+{
+  "name": "job-tracker-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@fastify/cors": "^10.0.2",
+    "@fastify/multipart": "^9.0.3",
+    "@langchain/core": "^0.3.40",
+    "@langchain/google-genai": "^0.2.3",
+    "@langchain/langgraph": "^0.2.60",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.1",
+    "jsonwebtoken": "^9.0.2",
+    "pdf-parse": "^1.1.1",
+    "uuid": "^11.1.0"
+  }
+}
